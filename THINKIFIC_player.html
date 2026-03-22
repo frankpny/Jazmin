@@ -1,0 +1,403 @@
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D2B3E; --navy-dark:#091E2E; --navy-deep:#060F1A; --navy-mid:#1A3F55; --navy-light:#2A5C78;
+  --orange:#E8622A; --orange-h:#F07540; --op:rgba(232,98,42,.12); --ob:rgba(232,98,42,.3);
+  --cream:#F0EAE0; --cd:rgba(240,234,224,.65); --cf:rgba(240,234,224,.15);
+  --white:#FFFFFF;
+}
+html,body{min-height:100%;font-family:'Jost',sans-serif;background:var(--navy-dark);color:var(--cream)}
+
+/* LOGO BAR */
+.bar{background:var(--navy-deep);border-bottom:1px solid rgba(240,234,224,.08);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:12px}
+.li{width:40px;height:40px;background:#0D2B3E;border-radius:10px;border:1px solid rgba(232,98,42,.25);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.li::before{content:'';position:absolute;width:26px;height:26px;background:#E8622A;border-radius:50% 50% 50% 6px;bottom:5px;left:5px;transform:rotate(-10deg);opacity:1}
+.lj{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--white);position:relative;z-index:1;line-height:1}
+.ln{display:flex;align-items:baseline;gap:5px}
+.ls{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white)}
+.lsc{font-family:'Dancing Script',cursive;font-size:20px;font-weight:700;color:var(--orange)}
+.lt{font-family:'Jost',sans-serif;font-size:8px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-top:2px}
+.tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--orange);background:var(--op);border:1px solid var(--ob);padding:5px 14px;border-radius:100px;white-space:nowrap}
+
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px}
+
+/* SAMPLE BANNER */
+.banner{background:var(--op);border:1px solid var(--ob);border-radius:12px;padding:14px 18px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px;font-size:13px;font-weight:300;color:var(--cd);line-height:1.55}
+.banner strong{color:var(--orange);font-weight:500}
+
+/* LISTENING MODES */
+.modes-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.modes{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.mode{padding:10px 18px;border-radius:100px;background:rgba(240,234,224,.05);border:1px solid rgba(240,234,224,.1);font-size:13px;font-weight:400;color:var(--cd);cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mode:hover{background:rgba(240,234,224,.09)}
+.mode.on{background:var(--op);border-color:var(--ob);color:var(--cream)}
+.mode.locked{opacity:.35;pointer-events:none}
+.mode strong{font-size:14px;font-weight:600;color:var(--cream)}
+.mode span{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px}
+
+/* NOW PLAYING */
+.np-card{background:var(--navy-deep);border-radius:20px;border:1px solid rgba(240,234,224,.08);overflow:hidden;margin-bottom:20px}
+.np-phrase{padding:32px 28px 24px;text-align:center;border-bottom:1px solid rgba(240,234,224,.06);min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.np-group{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-bottom:12px}
+.np-spanish{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);font-weight:700;color:var(--cream);line-height:1;margin-bottom:10px;transition:.3s}
+.np-phonetic{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--orange);background:var(--op);padding:7px 18px;border-radius:8px;margin-bottom:8px;display:inline-block;letter-spacing:1px;transition:.3s}
+.np-english{font-size:15px;font-weight:300;color:var(--cd);transition:.3s}
+.speed-badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;padding:5px 14px;border-radius:100px;transition:.3s}
+.sb-slow{background:rgba(58,104,128,.25);color:var(--navy-light)}
+.sb-mid{background:var(--op);color:var(--orange)}
+.sb-native{background:rgba(46,139,90,.15);color:#4CAF80}
+.sb-echo{background:rgba(140,80,180,.15);color:#A070D0}
+
+/* WAVEFORM */
+.wf-wrap{padding:16px 24px 0}
+.wf{height:60px;display:flex;align-items:center;gap:2px;background:rgba(240,234,224,.02);border-radius:10px;padding:0 12px;cursor:pointer;overflow:hidden;position:relative}
+.wf-idle{position:absolute;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.18)}
+.wb{flex:1;border-radius:2px;background:rgba(232,98,42,.25);min-height:2px;max-height:52px;transition:height .08s ease}
+.wb.played{background:rgba(232,98,42,.55)}
+.wb.active{background:var(--orange)}
+
+/* PROGRESS */
+.prog-row{display:flex;align-items:center;gap:12px;padding:10px 24px 0}
+.prog-bar{flex:1;height:4px;background:rgba(240,234,224,.08);border-radius:2px;cursor:pointer;position:relative}
+.prog-fill{height:100%;background:var(--orange);border-radius:2px;transition:width .1s linear}
+.prog-dot{width:14px;height:14px;border-radius:50%;background:var(--orange);position:absolute;top:50%;transform:translate(-50%,-50%);transition:left .1s linear;box-shadow:0 0 8px rgba(232,98,42,.5)}
+.prog-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--cd);white-space:nowrap}
+
+/* CONTROLS */
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 24px 20px}
+.btn-sk{width:38px;height:38px;border-radius:50%;background:rgba(240,234,224,.06);border:1px solid rgba(240,234,224,.1);color:var(--cd);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.btn-sk:hover{background:rgba(240,234,224,.12);color:var(--cream)}
+.btn-play{width:64px;height:64px;border-radius:50%;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:.2s;box-shadow:0 4px 20px rgba(232,98,42,.35)}
+.btn-play:hover{background:var(--orange-h);transform:scale(1.04)}
+.btn-play.playing{background:var(--navy-mid);border:2px solid var(--orange)}
+.btn-echo{padding:0 18px;height:38px;border-radius:100px;background:rgba(140,80,180,.1);border:1px solid rgba(140,80,180,.2);color:rgba(160,112,208,.8);font-size:13px;font-weight:500;cursor:pointer;transition:.2s;font-family:'Jost',sans-serif}
+.btn-echo:hover{background:rgba(140,80,180,.18)}
+.btn-echo.on{background:rgba(140,80,180,.2);border-color:rgba(140,80,180,.4);color:#A070D0}
+
+/* SPEED PILLS */
+.speed-pills{display:flex;gap:8px;padding:0 24px 20px;justify-content:center}
+.sp{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;padding:7px 18px;border-radius:100px;border:1px solid rgba(240,234,224,.12);color:var(--cd);cursor:pointer;transition:.2s}
+.sp:hover{border-color:rgba(240,234,224,.25);color:var(--cream)}
+.sp.on{background:var(--orange);color:var(--white);border-color:var(--orange);font-weight:500}
+
+/* ECHO PROMPT */
+.echo-box{margin:0 24px 20px;padding:16px 18px;background:rgba(140,80,180,.08);border:1px solid rgba(140,80,180,.18);border-radius:12px;text-align:center;display:none}
+.echo-box.show{display:block}
+.eb-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(140,80,180,.7);margin-bottom:6px}
+.eb-ph{font-size:16px;font-weight:500;color:var(--cream);margin-bottom:6px}
+.eb-count{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:#A070D0}
+
+/* GROUP TRACK LIST */
+.group-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.tracks{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.track{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:rgba(240,234,224,.04);border:1px solid rgba(240,234,224,.07);cursor:pointer;transition:.2s}
+.track:hover{background:rgba(240,234,224,.08);border-color:rgba(240,234,224,.12)}
+.track.on{background:var(--op);border-color:var(--ob)}
+.tr-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);min-width:28px;font-weight:500}
+.tr-info{flex:1}
+.tr-name{font-size:15px;font-weight:500;color:var(--cream);margin-bottom:3px}
+.tr-phrases{font-size:12px;font-weight:300;color:var(--cd);font-family:'DM Mono',monospace}
+.tr-dur{font-family:'DM Mono',monospace;font-size:10px;color:rgba(240,234,224,.25)}
+
+/* PHRASE QUEUE */
+.q-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;margin-top:28px}
+.queue{display:flex;flex-direction:column;gap:6px}
+.qi{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;background:rgba(240,234,224,.03);transition:.2s;cursor:pointer}
+.qi:hover{background:rgba(240,234,224,.07)}
+.qi.on{background:var(--op);border-left:3px solid var(--orange);padding-left:13px}
+.qi.done{opacity:.4}
+.qi-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);min-width:24px}
+.qi-sp{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--cream);flex:1}
+.qi-ph{font-family:'DM Mono',monospace;font-size:10px;color:rgba(240,234,224,.35)}
+.qi-ck{font-size:11px;color:var(--navy-light)}
+</style>
+<div class="bar">
+  <div class="logo">
+    <div class="li"><div class="lj">J</div></div>
+    <div><div class="ln"><span class="ls">The Jazmín</span><span class="lsc">Method</span></div><div class="lt">Hear Spanish · Speak Spanish · Live Spanish</div></div>
+  </div>
+  <div class="tag">Day 1 · Listening Lab · Track 1</div>
+</div>
+
+<div class="wrap">
+
+  <div class="banner">
+    <span>🔊</span>
+    <div><strong>Sample mode:</strong> Audio uses your browser's built-in Spanish voice so you can hear the player working now. Replace with real native speaker recordings before publishing.</div>
+  </div>
+
+  <!-- MODES -->
+  <div class="modes-label">Listening Mode</div>
+  <div class="modes">
+    <div class="mode on" id="mWash" onclick="setMode('wash')"><strong>Wash</strong><span>Today only</span></div>
+    <div class="mode locked" id="mMap"><strong>Map</strong><span>Day 3+</span></div>
+    <div class="mode locked" id="mShadow"><strong>Shadow</strong><span>Day 5+</span></div>
+    <div class="mode locked" id="mProduce"><strong>Produce</strong><span>Day 8+</span></div>
+  </div>
+
+  <!-- PLAYER -->
+  <div class="np-card">
+    <div class="np-phrase">
+      <div class="np-group" id="npGroup">Group 1 · Greetings</div>
+      <div class="np-spanish" id="npSp">Buenos días</div>
+      <div class="np-phonetic" id="npPh">bwe-nos-DYas</div>
+      <div class="np-english" id="npEn">Good morning</div>
+      <div class="speed-badge sb-slow" id="spBadge">◉ Slow speed</div>
+    </div>
+
+    <div class="wf-wrap">
+      <div class="wf" id="wf" onclick="seekWf(event)">
+        <div class="wf-idle" id="wfIdle">tap play to start</div>
+      </div>
+    </div>
+
+    <div class="prog-row">
+      <div class="prog-time" id="pCur">0:00</div>
+      <div class="prog-bar" id="pBar" onclick="seekBar(event)">
+        <div class="prog-fill" id="pFill" style="width:0%"></div>
+        <div class="prog-dot" id="pDot" style="left:0%"></div>
+      </div>
+      <div class="prog-time" id="pTot">0:00</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-sk" onclick="prevP()" title="Previous">⏮</button>
+      <button class="btn-play" id="btnPlay" onclick="togglePlay()">▶</button>
+      <button class="btn-sk" onclick="nextP()" title="Next">⏭</button>
+      <button class="btn-echo on" id="btnEcho" onclick="toggleEcho()">Echo mode</button>
+    </div>
+
+    <div class="speed-pills">
+      <div class="sp on" id="spSlow" onclick="setSpeed('slow',this)">Slow</div>
+      <div class="sp" id="spMid" onclick="setSpeed('mid',this)">Mid</div>
+      <div class="sp" id="spNative" onclick="setSpeed('native',this)">Native</div>
+    </div>
+
+    <div class="echo-box" id="echoBox">
+      <div class="eb-lbl">Your turn — echo it back</div>
+      <div class="eb-ph" id="ebPh"></div>
+      <div class="eb-count" id="ebCount">4</div>
+    </div>
+  </div>
+
+  <!-- TRACKS -->
+  <div class="group-label">All 5 Groups · Track 1</div>
+  <div class="tracks" id="trackList"></div>
+
+  <!-- QUEUE -->
+  <div class="q-label">All 20 Phrases</div>
+  <div class="queue" id="queue"></div>
+
+</div>
+
+<script>
+const GROUPS=[
+  {name:'Group 1 · Greetings',phrases:[
+    {sp:'Buenos días',ph:'bwe-nos-DYas',en:'Good morning'},
+    {sp:'Buenas tardes',ph:'bwe-nas-TAR-des',en:'Good afternoon'},
+    {sp:'Buenas noches',ph:'bwe-nas-NO-ches',en:'Good night'},
+    {sp:'Hasta luego',ph:'as-ta-LWE-go',en:'See you later'},
+  ]},
+  {name:'Group 2 · Everyday Phrases',phrases:[
+    {sp:'Mucho gusto',ph:'MU-cho-GUS-to',en:'Pleased to meet you'},
+    {sp:'Por favor',ph:'por-fa-VOR',en:'Please'},
+    {sp:'De nada',ph:'de-NA-da',en:'You\'re welcome'},
+    {sp:'Con mucho gusto',ph:'con-MU-cho-GUS-to',en:'With great pleasure'},
+  ]},
+  {name:'Group 3 · Questions',phrases:[
+    {sp:'¿Cómo estás?',ph:'CO-mo-es-TAS',en:'How are you?'},
+    {sp:'¿Cómo te llamas?',ph:'CO-mo-te-YA-mas',en:'What\'s your name?'},
+    {sp:'¿De dónde eres?',ph:'de-DON-de-E-res',en:'Where are you from?'},
+    {sp:'¿Qué tal?',ph:'ke-TAL',en:'How\'s it going?'},
+  ]},
+  {name:'Group 4 · Responses',phrases:[
+    {sp:'Muy bien, gracias',ph:'mwee-BYEN-GRA-syas',en:'Very well, thank you'},
+    {sp:'Más o menos',ph:'ma-so-ME-nos',en:'More or less'},
+    {sp:'Así así',ph:'a-si-a-SI',en:'So-so'},
+    {sp:'Hasta pronto',ph:'as-ta-PRON-to',en:'See you soon'},
+  ]},
+  {name:'Group 5 · Survival Phrases',phrases:[
+    {sp:'No entiendo',ph:'no-en-TYEN-do',en:'I don\'t understand'},
+    {sp:'¿Puede repetir?',ph:'PWE-de-re-pe-TIR',en:'Can you repeat?'},
+    {sp:'Hable más despacio',ph:'A-ble-mas-des-PA-syo',en:'Speak more slowly'},
+    {sp:'No hablo bien el español',ph:'no-A-blo-BYEN-e-les-pa-NYOL',en:'I don\'t speak Spanish well'},
+  ]},
+];
+
+const ALL=[];
+GROUPS.forEach((g,gi)=>g.phrases.forEach((p,pi)=>ALL.push({...p,group:g.name,gi,pi,idx:ALL.length})));
+
+let cur=0,speed='slow',playing=false,echoMode=true,bars=[],waveAnim=null,progTimer=null,startTime=0,dur=0,echoTimer=null;
+const sy=window.speechSynthesis;
+
+function getRate(){return speed==='slow'?.5:speed==='mid'?.75:1}
+
+function speakPhrase(text,onEnd){
+  sy.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='es-ES';u.rate=getRate();u.pitch=1;
+  const v=sy.getVoices().find(v=>v.lang.startsWith('es'))||sy.getVoices()[0];
+  if(v)u.voice=v;
+  u.onend=()=>{if(onEnd)onEnd()};
+  const wc=text.split(' ').length;
+  dur=Math.max(1.5,wc*(1.2/getRate()));
+  startTime=Date.now();
+  sy.speak(u);
+  startProg();startWave();
+}
+
+// build waveform bars
+function buildWave(){
+  const wf=document.getElementById('wf');
+  wf.querySelectorAll('.wb').forEach(b=>b.remove());
+  bars=[];
+  for(let i=0;i<56;i++){
+    const b=document.createElement('div');
+    b.className='wb';
+    b.style.height=(Math.random()*18+4)+'px';
+    wf.appendChild(b);bars.push(b);
+  }
+}
+
+function buildTracks(){
+  const el=document.getElementById('trackList');el.innerHTML='';
+  GROUPS.forEach((g,gi)=>{
+    const first=ALL.findIndex(p=>p.gi===gi);
+    const active=ALL[cur].gi===gi;
+    const d=document.createElement('div');
+    d.className='track'+(active?' on':'');
+    d.innerHTML=`<div class="tr-n">G${gi+1}</div><div class="tr-info"><div class="tr-name">${g.name}</div><div class="tr-phrases">${g.phrases.map(p=>p.sp).join(' · ')}</div></div><div class="tr-dur">${g.phrases.length} phrases</div>`;
+    d.onclick=()=>{sy.cancel();clearAll();cur=first;playing=false;updateNP();buildTracks();buildQueue();resetProg()};
+    el.appendChild(d);
+  });
+}
+
+function buildQueue(){
+  const el=document.getElementById('queue');el.innerHTML='';
+  ALL.forEach((p,i)=>{
+    const d=document.createElement('div');
+    d.className='qi'+(i===cur?' on':'');
+    d.id='qi'+i;
+    d.innerHTML=`<div class="qi-n">${String(i+1).padStart(2,'0')}</div><div class="qi-sp">${p.sp}</div><div class="qi-ph">${p.ph}</div>`;
+    d.onclick=()=>{sy.cancel();clearAll();cur=i;playing=false;updateNP();buildTracks();buildQueue();resetProg()};
+    el.appendChild(d);
+  });
+}
+
+function updateNP(){
+  const p=ALL[cur];
+  document.getElementById('npGroup').textContent=p.group;
+  document.getElementById('npSp').textContent=p.sp;
+  document.getElementById('npPh').textContent=p.ph;
+  document.getElementById('npEn').textContent=p.en;
+  const qEl=document.getElementById('qi'+cur);
+  if(qEl)qEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function togglePlay(){
+  if(playing)pausePlay();else startPlay();
+}
+
+function startPlay(){
+  playing=true;
+  document.getElementById('btnPlay').textContent='⏸';
+  document.getElementById('btnPlay').classList.add('playing');
+  document.getElementById('wfIdle').style.display='none';
+  speakPhrase(ALL[cur].sp,()=>{
+    clearInterval(waveAnim);flatWave();
+    if(!playing)return;
+    if(echoMode){showEcho(ALL[cur],()=>afterPhrase())}
+    else afterPhrase();
+  });
+  updateNP();buildQueue();
+}
+
+function afterPhrase(){
+  setTimeout(()=>{
+    if(!playing)return;
+    if(cur<ALL.length-1){cur++;updateNP();buildTracks();buildQueue();setTimeout(()=>{if(playing)startPlay()},350)}
+    else{playing=false;document.getElementById('btnPlay').textContent='▶';document.getElementById('btnPlay').classList.remove('playing');resetProg()}
+  },300);
+}
+
+function pausePlay(){
+  sy.cancel();clearAll();
+  playing=false;flatWave();
+  document.getElementById('btnPlay').textContent='▶';
+  document.getElementById('btnPlay').classList.remove('playing');
+}
+
+function prevP(){pausePlay();if(cur>0)cur--;updateNP();buildTracks();buildQueue();resetProg()}
+function nextP(){pausePlay();if(cur<ALL.length-1)cur++;updateNP();buildTracks();buildQueue();resetProg()}
+
+function setSpeed(s,el){
+  speed=s;
+  document.querySelectorAll('.sp').forEach(p=>p.classList.remove('on'));el.classList.add('on');
+  const labels={slow:'◉ Slow speed',mid:'◉ Mid speed',native:'◉ Native speed'};
+  const cls={slow:'sb-slow',mid:'sb-mid',native:'sb-native'};
+  const badge=document.getElementById('spBadge');
+  badge.textContent=labels[s];badge.className='speed-badge '+cls[s];
+  if(playing){pausePlay();startPlay()}
+}
+
+function toggleEcho(){
+  echoMode=!echoMode;
+  const btn=document.getElementById('btnEcho');
+  btn.classList.toggle('on',echoMode);
+  btn.textContent=echoMode?'◉ Echo on':'Echo mode';
+}
+
+function showEcho(p,cb){
+  const box=document.getElementById('echoBox');
+  document.getElementById('ebPh').textContent=p.sp+' — '+p.ph;
+  box.classList.add('show');
+  let n=4;document.getElementById('ebCount').textContent=n;
+  echoTimer=setInterval(()=>{n--;document.getElementById('ebCount').textContent=n;if(n<=0){clearInterval(echoTimer);box.classList.remove('show');if(cb)cb()}},1000);
+}
+
+// wave
+function startWave(){
+  clearInterval(waveAnim);
+  waveAnim=setInterval(()=>bars.forEach(b=>{if(!b.classList.contains('played')){b.style.height=(Math.random()*48+4)+'px'}}),80);
+}
+function flatWave(){clearInterval(waveAnim);bars.forEach(b=>{b.style.height=(Math.random()*16+4)+'px';b.className='wb'})}
+
+// progress
+function startProg(){
+  clearInterval(progTimer);
+  progTimer=setInterval(()=>{
+    const el=(Date.now()-startTime)/1000;
+    const pct=Math.min(el/dur*100,100);
+    document.getElementById('pFill').style.width=pct+'%';
+    document.getElementById('pDot').style.left=pct+'%';
+    const s=Math.floor(el);
+    document.getElementById('pCur').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+    const t=Math.ceil(dur);
+    document.getElementById('pTot').textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+    const bi=Math.floor(pct/100*bars.length);
+    bars.forEach((b,i)=>{b.className='wb'+(i<bi?' played':i===bi?' active':'')});
+  },100);
+}
+function resetProg(){
+  clearInterval(progTimer);
+  document.getElementById('pFill').style.width='0%';
+  document.getElementById('pDot').style.left='0%';
+  document.getElementById('pCur').textContent='0:00';
+  document.getElementById('pTot').textContent='0:00';
+  bars.forEach(b=>{b.className='wb';b.style.height=(Math.random()*16+4)+'px'});
+}
+function seekBar(e){const pct=e.offsetX/document.getElementById('pBar').offsetWidth;document.getElementById('pFill').style.width=(pct*100)+'%';document.getElementById('pDot').style.left=(pct*100)+'%'}
+function seekWf(e){const pct=e.offsetX/document.getElementById('wf').offsetWidth;document.getElementById('pFill').style.width=(pct*100)+'%';document.getElementById('pDot').style.left=(pct*100)+'%'}
+
+function setMode(m){
+  document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));
+  document.getElementById('m'+m.charAt(0).toUpperCase()+m.slice(1))?.classList.add('on');
+}
+
+function clearAll(){clearInterval(progTimer);clearInterval(waveAnim);clearInterval(echoTimer);document.getElementById('echoBox').classList.remove('show')}
+
+if(sy.onvoiceschanged!==undefined)sy.onvoiceschanged=()=>{};
+setTimeout(()=>{buildWave();buildTracks();buildQueue();updateNP()},100);
+</script>

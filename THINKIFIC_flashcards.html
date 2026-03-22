@@ -1,0 +1,417 @@
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D2B3E; --navy-dark:#091E2E; --navy-deep:#060F1A; --navy-mid:#1A3F55; --navy-light:#2A5C78;
+  --orange:#E8622A; --orange-h:#F07540; --op:rgba(232,98,42,.12); --ob:rgba(232,98,42,.3);
+  --cream:#F0EAE0; --cd:rgba(240,234,224,.65); --cf:rgba(240,234,224,.15);
+  --white:#FFFFFF; --stone:#EDE5D8; --stone-d:#D8CEBF;
+  --green:#2E8B5A; --gp:rgba(46,139,90,.12);
+  --red:#C0433A; --rp:rgba(192,67,58,.1);
+}
+html,body{height:100%;font-family:'Jost',sans-serif;background:var(--navy-dark);color:var(--cream);overflow-x:hidden}
+
+/* LOGO BAR */
+.bar{background:var(--navy-deep);border-bottom:1px solid rgba(240,234,224,.08);padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.li{width:40px;height:40px;background:#0D2B3E;border-radius:10px;border:1px solid rgba(232,98,42,.25);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.li::before{content:'';position:absolute;width:26px;height:26px;background:#E8622A;border-radius:50% 50% 50% 6px;bottom:5px;left:5px;transform:rotate(-10deg);opacity:1}
+.lj{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--white);position:relative;z-index:1;line-height:1}
+.ln{display:flex;align-items:baseline;gap:5px}
+.ls{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white)}
+.lsc{font-family:'Dancing Script',cursive;font-size:20px;font-weight:700;color:var(--orange)}
+.lt{font-family:'Jost',sans-serif;font-size:8px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-top:2px}
+.tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--orange);background:var(--op);border:1px solid var(--ob);padding:5px 14px;border-radius:100px}
+
+/* SCREENS */
+.screen{display:none;min-height:calc(100vh - 68px)}
+.screen.active{display:flex;flex-direction:column}
+
+/* SELECT */
+#sel{align-items:center;justify-content:center;padding:40px 24px;background:var(--navy-dark)}
+.si{max-width:580px;width:100%}
+.sel-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,52px);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:8px;text-align:center}
+.sel-title em{font-family:'Dancing Script',cursive;font-style:normal;color:var(--orange)}
+.sel-sub{font-size:15px;font-weight:300;color:var(--cd);text-align:center;line-height:1.65;margin-bottom:36px}
+.decks{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.deck{background:rgba(240,234,224,.05);border:1px solid rgba(240,234,224,.1);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.2s}
+.deck:hover{background:rgba(240,234,224,.09);border-color:rgba(240,234,224,.2)}
+.deck.on{background:var(--op);border-color:var(--ob)}
+.d-icon{width:48px;height:48px;border-radius:12px;background:rgba(240,234,224,.06);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.d-info{flex:1}
+.d-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:3px}
+.d-meta{font-size:13px;font-weight:300;color:var(--cd)}
+.d-count{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);background:var(--op);padding:4px 12px;border-radius:6px;white-space:nowrap}
+.modes{display:flex;gap:10px;margin-bottom:28px}
+.mode{flex:1;padding:16px 12px;border-radius:12px;background:rgba(240,234,224,.05);border:1px solid rgba(240,234,224,.1);color:var(--cd);font-size:14px;font-weight:400;cursor:pointer;transition:.2s;text-align:center}
+.mode:hover{background:rgba(240,234,224,.09)}
+.mode.on{background:var(--op);border-color:var(--ob);color:var(--cream)}
+.mode strong{display:block;font-size:16px;font-weight:600;color:var(--cream);margin-bottom:3px}
+.btn-go{width:100%;padding:18px;border-radius:100px;background:var(--orange);color:var(--white);border:none;font-family:'Jost',sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-go:hover{background:var(--orange-h);transform:scale(1.01)}
+
+/* STUDY HEADER */
+.s-hdr{background:var(--navy-deep);border-bottom:1px solid rgba(240,234,224,.07);padding:14px 28px;display:flex;align-items:center;gap:16px}
+.bk{background:none;border:none;color:var(--cd);font-size:22px;cursor:pointer;padding:4px 8px;transition:.2s;font-family:'Jost',sans-serif}
+.bk:hover{color:var(--cream)}
+.hd-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);flex:1}
+.hd-n{font-family:'DM Mono',monospace;font-size:12px;color:var(--cd);font-weight:500}
+.prog{height:4px;background:rgba(240,234,224,.08)}
+.prog-f{height:100%;background:var(--orange);transition:.4s cubic-bezier(.16,1,.3,1)}
+
+/* CARD AREA */
+.ca{flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 24px 24px}
+.th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-bottom:18px;transition:.3s}
+.dots{display:flex;gap:7px;justify-content:center;margin-bottom:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(240,234,224,.12);transition:.3s}
+.dot.seen{background:var(--navy-light)}
+.dot.cur{background:var(--orange);transform:scale(1.35)}
+
+/* FLIP CARD */
+.fcw{width:100%;max-width:540px;perspective:1400px;height:360px;margin-bottom:28px;cursor:pointer}
+@media(max-width:480px){.fcw{height:300px}}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.16,1,.3,1);border-radius:22px}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 36px;text-align:center;user-select:none}
+
+/* FRONT — white for max contrast */
+.front{background:var(--white);box-shadow:0 8px 48px rgba(10,26,28,.35)}
+.f-badge{position:absolute;top:18px;right:18px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:6px}
+.bp{background:rgba(232,98,42,.1);color:var(--orange)}
+.bw{background:rgba(38,78,99,.1);color:var(--navy-mid)}
+.f-type{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(15,32,48,.3);margin-bottom:20px}
+.f-word{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,9vw,72px);font-weight:700;color:#0F2030;line-height:1;margin-bottom:12px}
+.f-hint{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(15,32,48,.2)}
+
+/* BACK — navy */
+.back{background:var(--navy);transform:rotateY(180deg);border:2px solid rgba(232,98,42,.18);box-shadow:0 8px 48px rgba(10,26,28,.45)}
+.b-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-bottom:14px}
+.b-word{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,7vw,56px);font-weight:700;color:var(--cream);font-style:italic;line-height:1.1;margin-bottom:14px}
+.b-ph{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--orange);background:rgba(232,98,42,.12);padding:9px 22px;border-radius:8px;margin-bottom:14px;display:inline-block;letter-spacing:1px}
+.b-note{font-size:14px;font-weight:300;color:var(--cd);line-height:1.7;max-width:340px}
+.b-note strong{color:var(--cream);font-weight:500}
+.b-note em{color:var(--orange);font-style:italic}
+.b-speak{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(240,234,224,.07);border:1px solid rgba(240,234,224,.13);border-radius:100px;padding:9px 22px;cursor:pointer;font-size:14px;color:var(--cd);transition:.2s;font-family:'Jost',sans-serif}
+.b-speak:hover{background:rgba(240,234,224,.13);color:var(--cream)}
+
+/* RATINGS */
+.ratings{display:flex;gap:10px;width:100%;max-width:540px;opacity:0;pointer-events:none;transition:opacity .3s .1s}
+.ratings.show{opacity:1;pointer-events:all}
+.rate{flex:1;padding:16px 8px;border-radius:14px;border:none;cursor:pointer;transition:.2s;font-family:'Jost',sans-serif;font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rate span{font-size:12px;font-weight:300;opacity:.65}
+.ra{background:var(--rp);color:var(--red);border:1px solid rgba(192,67,58,.2)}
+.ra:hover{background:rgba(192,67,58,.16)}
+.rh{background:var(--op);color:var(--orange);border:1px solid var(--ob)}
+.rh:hover{background:rgba(232,98,42,.18)}
+.rg{background:var(--gp);color:var(--green);border:1px solid rgba(46,139,90,.2)}
+.rg:hover{background:rgba(46,139,90,.18)}
+.re{background:rgba(38,78,99,.2);color:var(--navy-light);border:1px solid rgba(38,78,99,.3)}
+.re:hover{background:rgba(38,78,99,.28)}
+.sw-h{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.2);margin-top:14px}
+
+/* TEST */
+#tst{background:var(--stone);padding:0}
+.t-hdr{background:var(--navy);border-bottom:1px solid rgba(240,234,224,.1);padding:14px 28px;display:flex;align-items:center;gap:16px}
+.t-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 24px}
+.t-prompt{background:var(--white);border-radius:20px;padding:40px 32px;text-align:center;width:100%;max-width:500px;margin-bottom:24px;box-shadow:0 4px 24px rgba(15,32,48,.1)}
+.tp-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(15,32,48,.3);margin-bottom:16px}
+.tp-w{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,52px);font-weight:700;color:#0F2030;line-height:1;margin-bottom:8px}
+.tp-h{font-size:14px;color:rgba(15,32,48,.4);font-style:italic}
+.t-iw{width:100%;max-width:500px;margin-bottom:14px}
+.t-i{width:100%;padding:20px 24px;border-radius:14px;border:2px solid var(--stone-d);font-family:'Cormorant Garamond',serif;font-size:26px;color:#0F2030;background:var(--white);outline:none;transition:.2s;text-align:center}
+.t-i:focus{border-color:var(--orange)}
+.t-i.ok{border-color:var(--green);background:rgba(46,139,90,.05)}
+.t-i.no{border-color:var(--red);background:rgba(192,67,58,.04)}
+.t-fb{width:100%;max-width:500px;padding:18px 20px;border-radius:12px;margin-bottom:16px;display:none;font-size:15px;line-height:1.6}
+.t-fb.show{display:block}
+.t-fb.ok{background:rgba(46,139,90,.09);border:1px solid rgba(46,139,90,.2);color:#1A6B40}
+.t-fb.no{background:var(--rp);border:1px solid rgba(192,67,58,.18);color:var(--red)}
+.t-fa{font-weight:600;margin-bottom:5px;font-size:16px}
+.t-fn{font-size:13px;opacity:.8;font-family:'DM Mono',monospace;letter-spacing:.5px}
+.t-btn{width:100%;max-width:500px;padding:18px;border-radius:100px;background:var(--navy);color:var(--cream);border:none;font-family:'Jost',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:.2s}
+.t-btn:hover{background:var(--navy-mid)}
+
+/* RESULTS */
+#res{background:var(--navy);align-items:center;justify-content:center;padding:48px 24px}
+.ri{max-width:520px;width:100%;text-align:center}
+.r-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);display:flex;align-items:baseline;gap:6px;justify-content:center;margin-bottom:28px}
+.r-logo em{font-family:'Dancing Script',cursive;font-style:normal;color:var(--orange);font-size:26px}
+.r-score{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,14vw,100px);font-weight:700;color:var(--orange);line-height:1;margin-bottom:4px}
+.r-of{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:3px;color:var(--cd);margin-bottom:12px}
+.r-msg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--cream);margin-bottom:36px;line-height:1.4}
+.r-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.rs{padding:16px 18px;border-radius:12px;background:rgba(240,234,224,.06);border:1px solid rgba(240,234,224,.09);min-width:80px}
+.rsn{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;line-height:1;margin-bottom:4px}
+.rsl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cd)}
+.or{color:var(--orange)} .gr{color:var(--green)} .rd{color:var(--red)} .bl{color:var(--navy-light)}
+.rev-sec{text-align:left;margin-bottom:28px}
+.rev-ttl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,224,.3);margin-bottom:12px}
+.rev-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;background:rgba(240,234,224,.04);border:1px solid rgba(240,234,224,.07);margin-bottom:8px}
+.ri-sp{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);flex:1}
+.ri-ph{font-family:'DM Mono',monospace;font-size:11px;color:var(--orange)}
+.r-btns{display:flex;flex-direction:column;gap:10px}
+.btn-a{padding:18px;border-radius:100px;background:var(--orange);color:var(--white);border:none;font-family:'Jost',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-a:hover{background:var(--orange-h)}
+.btn-m{padding:16px;border-radius:100px;background:rgba(240,234,224,.07);color:var(--cd);border:1px solid rgba(240,234,224,.12);font-size:14px;cursor:pointer;transition:.2s;font-family:'Jost',sans-serif}
+.btn-m:hover{background:rgba(240,234,224,.12);color:var(--cream)}
+.btn-bs{padding:12px;background:transparent;color:rgba(240,234,224,.3);border:none;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn-bs:hover{color:var(--cd)}
+
+@keyframes ci{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.ci{animation:ci .35s cubic-bezier(.16,1,.3,1) forwards}
+</style>
+<div class="bar">
+  <div class="logo">
+    <div class="li"><div class="lj">J</div></div>
+    <div><div class="ln"><span class="ls">The Jazmín</span><span class="lsc">Method</span></div><div class="lt">Hear Spanish · Speak Spanish · Live Spanish</div></div>
+  </div>
+  <div class="tag">Day 1 · Flashcards</div>
+</div>
+
+<!-- SELECT -->
+<div id="sel" class="screen active">
+  <div class="si">
+    <h1 class="sel-title">Say it before you <em>flip it.</em></h1>
+    <p class="sel-sub">Choose a deck. Say the card out loud first — then flip to check your phonetics.</p>
+    <div class="decks" id="deckList"></div>
+    <div class="modes">
+      <div class="mode on" onclick="selMode('study',this)"><strong>Study</strong>Flip &amp; rate</div>
+      <div class="mode" onclick="selMode('test',this)"><strong>Test</strong>Type it out</div>
+    </div>
+    <button class="btn-go" onclick="go()">Start →</button>
+  </div>
+</div>
+
+<!-- STUDY -->
+<div id="std" class="screen">
+  <div class="s-hdr">
+    <button class="bk" onclick="back()">←</button>
+    <div class="hd-name" id="hn"></div>
+    <div class="hd-n" id="hc"></div>
+  </div>
+  <div class="prog"><div class="prog-f" id="pf" style="width:0%"></div></div>
+  <div class="ca">
+    <div class="th" id="th">Say it out loud — then tap to flip</div>
+    <div class="dots" id="dots"></div>
+    <div class="fcw" onclick="flip()">
+      <div class="fc" id="fc">
+        <div class="face front">
+          <div class="f-badge" id="fb"></div>
+          <div class="f-type" id="ft"></div>
+          <div class="f-word" id="fw"></div>
+          <div class="f-hint">tap to flip →</div>
+        </div>
+        <div class="face back">
+          <div class="b-label" id="bl"></div>
+          <div class="b-word" id="bw"></div>
+          <div class="b-ph" id="bp"></div>
+          <div class="b-note" id="bn"></div>
+          <button class="b-speak" onclick="speak(event)">🔊 Hear it</button>
+        </div>
+      </div>
+    </div>
+    <div class="ratings" id="rats">
+      <button class="rate ra" onclick="rate('again')">✕ Again<span>Didn't know</span></button>
+      <button class="rate rh" onclick="rate('hard')">~ Hard<span>Almost</span></button>
+      <button class="rate rg" onclick="rate('good')">✓ Good<span>Got it</span></button>
+      <button class="rate re" onclick="rate('easy')">★ Easy<span>Instant</span></button>
+    </div>
+    <div class="sw-h">Swipe left = Good · Swipe right = Again</div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="tst" class="screen">
+  <div class="t-hdr" style="background:var(--navy);border-bottom:1px solid rgba(240,234,224,.1)">
+    <button class="bk" onclick="back()" style="color:rgba(240,234,224,.5)">←</button>
+    <div class="hd-name" id="thn" style="color:var(--orange)"></div>
+    <div class="hd-n" id="thc" style="color:rgba(240,234,224,.4)"></div>
+  </div>
+  <div class="prog" style="background:rgba(15,32,48,.1)"><div class="prog-f" id="tpf" style="width:0%"></div></div>
+  <div class="t-body">
+    <div class="t-prompt">
+      <div class="tp-lbl" id="tpl"></div>
+      <div class="tp-w" id="tpw"></div>
+      <div class="tp-h" id="tph"></div>
+    </div>
+    <div class="t-iw"><input class="t-i" id="ti" type="text" placeholder="Type in Spanish…" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){ta?nt():ca()}"></div>
+    <div class="t-fb" id="tfb"><div class="t-fa" id="tfa"></div><div class="t-fn" id="tfn"></div></div>
+    <button class="t-btn" id="tb" onclick="ca()">Check answer</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="res" class="screen">
+  <div class="ri">
+    <div class="r-logo">The Jazmín <em>Method</em></div>
+    <div class="r-score" id="rs"></div>
+    <div class="r-of" id="ro"></div>
+    <div class="r-msg" id="rm"></div>
+    <div class="r-stats" id="rst"></div>
+    <div class="rev-sec" id="rvs" style="display:none"><div class="rev-ttl">Review these</div><div id="rvl"></div></div>
+    <div class="r-btns">
+      <button class="btn-a" onclick="restart()">Study again →</button>
+      <button class="btn-m" id="bm" onclick="missed()" style="display:none">Review missed cards only</button>
+      <button class="btn-bs" onclick="goSel()">← Change deck</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS={
+  phrases:[
+    {id:'p1',type:'phrase',front:'Buenos días',en:'Good morning',ph:'bwe-nos-DYas',note:'The <em>bue</em> becomes <em>bwe</em> at speed. S of <em>buenos</em> blends into D of <em>días</em> — no gap. Three syllables at native speed.',acc:['buenos dias','buenos días']},
+    {id:'p2',type:'phrase',front:'Buenas tardes',en:'Good afternoon',ph:'bwe-nas-TAR-des',note:'<strong>TAR</strong> is the stress. Same opening as buenos días. Final D barely touched.',acc:['buenas tardes']},
+    {id:'p3',type:'phrase',front:'Mucho gusto',en:'Nice to meet you',ph:'MU-cho-GUS-to',note:'Two stresses: <strong>MU</strong> and <strong>GUS</strong>. G is hard. You will use this on Day 30.',acc:['mucho gusto']},
+    {id:'p4',type:'phrase',front:'¿Cómo estás?',en:'How are you?',ph:'CO-mo-es-TAS',note:'Words blend — <em>como-estás</em> runs together. Stress on TAS. Voice rises because it\'s a question.',acc:['como estas','cómo estás','como estás','cómo estas']},
+    {id:'p5',type:'phrase',front:'No entiendo',en:'I don\'t understand',ph:'no-en-TYEN-do',note:'<strong>Most important phrase in this course.</strong> <em>No-en</em> blends — no pause. Use this on Day 30.',acc:['no entiendo']},
+  ],
+  words:[
+    {id:'w1',type:'word',front:'día',en:'day',ph:'DI-a',note:'Two pure vowels. Already inside <em>buenos días</em> — you\'ve heard it many times today.',acc:['dia','día']},
+    {id:'w2',type:'word',front:'tarde',en:'afternoon / late',ph:'TAR-de',note:'TAR has the stress. Already inside <em>buenas tardes</em>.',acc:['tarde']},
+    {id:'w3',type:'word',front:'noche',en:'night',ph:'NO-che',note:'NO is the stress. Pair it: <em>buenas noches</em> = good night.',acc:['noche']},
+    {id:'w4',type:'word',front:'bien',en:'good / well',ph:'BYEN',note:'One syllable — IE is a diphthong. Natural answer to ¿cómo estás? → <em>bien, gracias.</em>',acc:['bien']},
+    {id:'w5',type:'word',front:'gracias',en:'thank you',ph:'GRA-syas',note:'Three syllables but fast: GRA-syas. <em>cia</em> compresses to <em>syas</em>.',acc:['gracias']},
+  ]
+};
+const DECKS=[
+  {id:'p',name:'5 Survival Phrases',meta:'Buenos días · ¿Cómo estás? · No entiendo…',icon:'💬',cards:CARDS.phrases},
+  {id:'w',name:'5 Seeded Words',meta:'día · tarde · noche · bien · gracias',icon:'🌱',cards:CARDS.words},
+  {id:'a',name:'Full Deck — All 10',meta:'Phrases + seeded words combined',icon:'✦',cards:[...CARDS.phrases,...CARDS.words]},
+];
+
+let sd='a',sm='study',sc=[],ci=0,fl=false,rat={},ta=false,tc=0;
+const sy=window.speechSynthesis;
+if(sy.onvoiceschanged!==undefined)sy.onvoiceschanged=()=>{};
+
+function buildD(){
+  const el=document.getElementById('deckList');el.innerHTML='';
+  DECKS.forEach(d=>{
+    const div=document.createElement('div');
+    div.className='deck'+(d.id===sd?' on':'');
+    div.innerHTML=`<div class="d-icon">${d.icon}</div><div class="d-info"><div class="d-name">${d.name}</div><div class="d-meta">${d.meta}</div></div><div class="d-count">${d.cards.length} cards</div>`;
+    div.onclick=()=>{sd=d.id;document.querySelectorAll('.deck').forEach(x=>x.classList.remove('on'));div.classList.add('on')};
+    el.appendChild(div);
+  });
+}
+function selMode(m,el){sm=m;document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function go(){
+  const deck=DECKS.find(d=>d.id===sd);
+  sc=shuf([...deck.cards]);ci=0;rat={};ta=false;tc=0;
+  sm==='study'?launchS():launchT();
+}
+
+// STUDY
+function launchS(){
+  show('std');
+  document.getElementById('hn').textContent=DECKS.find(d=>d.id===sd).name.toUpperCase();
+  showC();
+}
+function showC(){
+  const c=sc[ci];fl=false;
+  const fc=document.getElementById('fc');
+  fc.classList.remove('flip','ci');void fc.offsetWidth;fc.classList.add('ci');
+  document.getElementById('fb').textContent=c.type==='phrase'?'Phrase':'Word';
+  document.getElementById('fb').className='f-badge '+(c.type==='phrase'?'bp':'bw');
+  document.getElementById('ft').textContent=c.type==='phrase'?'How do you say this?':'What does this mean?';
+  document.getElementById('fw').textContent=c.type==='phrase'?c.en:c.front;
+  document.getElementById('bl').textContent=c.type==='phrase'?'The Spanish':'This word';
+  document.getElementById('bw').textContent=c.front;
+  document.getElementById('bp').textContent=c.ph;
+  document.getElementById('bn').innerHTML=c.note;
+  document.getElementById('hc').textContent=`${ci+1} / ${sc.length}`;
+  document.getElementById('pf').style.width=(ci/sc.length*100)+'%';
+  document.getElementById('rats').classList.remove('show');
+  document.getElementById('th').style.opacity='1';
+  buildDots();
+}
+function buildDots(){
+  const el=document.getElementById('dots');el.innerHTML='';
+  sc.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===ci?' cur':rat[sc[i].id]?' seen':'');el.appendChild(d)});
+}
+function flip(){
+  fl=!fl;
+  document.getElementById('fc').classList.toggle('flip',fl);
+  document.getElementById('rats').classList.toggle('show',fl);
+  document.getElementById('th').style.opacity=fl?'0':'1';
+  if(fl)speak();
+}
+function speak(e){
+  if(e)e.stopPropagation();
+  sy.cancel();
+  const u=new SpeechSynthesisUtterance(sc[ci].front);
+  u.lang='es-ES';u.rate=0.85;
+  const v=sy.getVoices().find(v=>v.lang.startsWith('es'))||sy.getVoices()[0];
+  if(v)u.voice=v;sy.speak(u);
+}
+function rate(r){
+  rat[sc[ci].id]=r;
+  ci<sc.length-1?(ci++,showC()):showRes();
+}
+
+// TEST
+function launchT(){
+  show('tst');
+  document.getElementById('thn').textContent=DECKS.find(d=>d.id===sd).name.toUpperCase();
+  showTC();
+}
+function showTC(){
+  const c=sc[ci];ta=false;
+  document.getElementById('tpl').textContent=c.type==='phrase'?'Say this in Spanish:':'Translate to Spanish:';
+  document.getElementById('tpw').textContent=c.en;
+  document.getElementById('tph').textContent=c.type==='phrase'?'Type the full phrase':'Type the Spanish word';
+  const i=document.getElementById('ti');i.value='';i.className='t-i';i.disabled=false;i.focus();
+  document.getElementById('tfb').className='t-fb';
+  document.getElementById('tb').textContent='Check answer';
+  document.getElementById('tb').onclick=ca;
+  document.getElementById('thc').textContent=`${ci+1} / ${sc.length}`;
+  document.getElementById('tpf').style.width=(ci/sc.length*100)+'%';
+}
+function ca(){
+  if(ta)return;ta=true;
+  const c=sc[ci],i=document.getElementById('ti');
+  const ans=i.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const ok=c.acc.map(a=>a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')).includes(ans);
+  if(ok)tc++;
+  i.className='t-i '+(ok?'ok':'no');i.disabled=true;
+  const fb=document.getElementById('tfb');fb.className='t-fb show '+(ok?'ok':'no');
+  document.getElementById('tfa').textContent=ok?'✓ Correct — '+c.front:'The answer is: '+c.front;
+  document.getElementById('tfn').textContent=c.ph;
+  rat[c.id]=ok?'good':'again';
+  document.getElementById('tb').textContent=ci<sc.length-1?'Next card →':'See results →';
+  document.getElementById('tb').onclick=nt;
+}
+function nt(){ci<sc.length-1?(ci++,showTC()):showRes()}
+
+// RESULTS
+function showRes(){
+  show('res');
+  const tot=sc.length,again=Object.values(rat).filter(r=>r==='again').length,
+    hard=Object.values(rat).filter(r=>r==='hard').length,
+    good=Object.values(rat).filter(r=>r==='good').length,
+    easy=Object.values(rat).filter(r=>r==='easy').length,known=good+easy;
+  const pct=sm==='test'?tc/tot:known/tot;
+  if(sm==='test'){document.getElementById('rs').textContent=tc;document.getElementById('ro').textContent=`OUT OF ${tot} CORRECT`}
+  else{document.getElementById('rs').textContent=Math.round(pct*100)+'%';document.getElementById('ro').textContent=`${known} OF ${tot} SOLID`}
+  const msgs=['Day 1. The ear is calibrating.','Good start. Keep going.','Solid. Most of it is landing.','Strong. Nearly there.','All of it. Foundation set.'];
+  document.getElementById('rm').textContent=msgs[Math.min(Math.floor(pct*5),4)];
+  const st=document.getElementById('rst');
+  if(sm==='study')st.innerHTML=`<div class="rs"><div class="rsn rd">${again}</div><div class="rsl">Again</div></div><div class="rs"><div class="rsn or">${hard}</div><div class="rsl">Hard</div></div><div class="rs"><div class="rsn gr">${good}</div><div class="rsl">Good</div></div><div class="rs"><div class="rsn bl">${easy}</div><div class="rsl">Easy</div></div>`;
+  else st.innerHTML=`<div class="rs"><div class="rsn gr">${tc}</div><div class="rsl">Correct</div></div><div class="rs"><div class="rsn rd">${tot-tc}</div><div class="rsl">Missed</div></div>`;
+  const miss=sc.filter(c=>rat[c.id]==='again');
+  if(miss.length){document.getElementById('rvs').style.display='block';document.getElementById('rvl').innerHTML=miss.map(c=>`<div class="rev-item"><div class="ri-sp">${c.front}</div><div class="ri-ph">${c.ph}</div></div>`).join('');document.getElementById('bm').style.display='block'}
+  else{document.getElementById('rvs').style.display='none';document.getElementById('bm').style.display='none'}
+}
+function restart(){sc=shuf([...sc]);ci=0;rat={};ta=false;tc=0;sm==='study'?launchS():launchT()}
+function missed(){const m=sc.filter(c=>rat[c.id]==='again');sc=shuf(m);ci=0;rat={};ta=false;tc=0;sm==='study'?launchS():launchT()}
+function back(){sy.cancel();show('sel')}
+function goSel(){sy.cancel();show('sel')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// swipe
+let tx=0;
+document.querySelector('.fcw').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.querySelector('.fcw').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&fl){dx<0?rate('good'):rate('again')}},{passive:true});
+buildD();
+</script>
